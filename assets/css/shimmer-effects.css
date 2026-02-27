@@ -1,0 +1,307 @@
+/* ========================================
+   ARCHITECTURE SHOWCASE - SHIMMER EFFECTS
+   ======================================== */
+
+/* Main shimmer animation - moving light across glass */
+.shimmer-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0) 20%,
+        rgba(255, 255, 255, 0.15) 40%,
+        rgba(255, 255, 255, 0.4) 50%,
+        rgba(255, 255, 255, 0.15) 60%,
+        rgba(255, 255, 255, 0) 80%,
+        transparent 100%
+    );
+    pointer-events: none;
+    opacity: 0;
+    animation: shimmerMoveVertical 5.5s ease-in-out infinite;
+
+    filter: blur(1px);
+    mix-blend-mode: screen;
+}
+
+/* Keyframe for shimmer movement */
+@keyframes shimmerMoveVertical {
+    0% {
+        opacity: 0;
+        transform: translateY(-60%) skewY(-10deg) scale(1);
+    }
+    10% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.9;
+        transform: translateY(0%) skewY(-10deg) scale(1.03);
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(60%) skewY(-10deg) scale(1);
+    }
+}
+
+
+/* First Floor Glass Shimmer - Bottom section */
+.shimmer-floor-1 {
+    bottom: 10%;
+    height: 180px;
+    animation-delay: 0s;
+    animation-duration: 4.5s;
+}
+
+/* Second Floor Glass Shimmer - Middle section */
+.shimmer-floor-2 {
+    top: 38%;
+    height: 160px;
+    animation-delay: 1.5s;
+    animation-duration: 4.5s;
+}
+
+/* Third Floor Glass Shimmer - Top section */
+.shimmer-floor-3 {
+    top: 15%;
+    height: 140px;
+    animation-delay: 3s;
+    animation-duration: 4.5s;
+}
+
+/* Additional glass reflection layer */
+.shimmer-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    opacity: 0;
+    animation: glassReflection 4.5s ease-in-out infinite;
+}
+
+.shimmer-floor-1::after {
+    animation-delay: 0s;
+}
+
+.shimmer-floor-2::after {
+    animation-delay: 1.5s;
+}
+
+.shimmer-floor-3::after {
+    animation-delay: 3s;
+}
+
+/* Glass reflection pulse */
+@keyframes glassReflection {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Sparkle effect for glass */
+.shimmer-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.8) 0%, transparent 3%),
+        radial-gradient(circle at 60% 70%, rgba(255, 255, 255, 0.6) 0%, transparent 2%),
+        radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 2.5%),
+        radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.7) 0%, transparent 2%);
+    opacity: 0;
+    animation: sparkle 4.5s ease-in-out infinite;
+}
+
+.shimmer-floor-1::before {
+    animation-delay: 0s;
+}
+
+.shimmer-floor-2::before {
+    animation-delay: 1.5s;
+}
+
+.shimmer-floor-3::before {
+    animation-delay: 3s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+    }
+    45%, 55% {
+        opacity: 1;
+    }
+}
+
+/* Enhanced shimmer on hover */
+.group:hover .shimmer-overlay {
+    animation-duration: 3.5s;
+}
+
+/* Continuous ambient glow for glass areas */
+@keyframes ambientGlow {
+    0%, 100% {
+        box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.1);
+    }
+    50% {
+        box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.2);
+    }
+}
+
+/* Add subtle glow to image on hover */
+.group:hover img {
+    filter: brightness(1.05);
+}
+
+/* Light ray effect */
+.light-ray {
+    position: absolute;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(255, 255, 255, 0.6) 50%,
+        transparent 100%
+    );
+    opacity: 0;
+    animation: lightRay 5s ease-in-out infinite;
+    filter: blur(2px);
+}
+
+@keyframes lightRay {
+    0%, 100% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translateX(50px);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .shimmer-overlay {
+        height: 120px;
+    }
+    
+    .shimmer-floor-1 {
+        bottom: 12%;
+        height: 140px;
+    }
+    
+    .shimmer-floor-2 {
+        top: 40%;
+        height: 130px;
+    }
+    
+    .shimmer-floor-3 {
+        top: 18%;
+        height: 110px;
+    }
+}
+
+@media (max-width: 768px) {
+    .shimmer-overlay {
+        height: 90px;
+    }
+    
+    .shimmer-floor-1 {
+        bottom: 15%;
+        height: 100px;
+    }
+    
+    .shimmer-floor-2 {
+        top: 42%;
+        height: 90px;
+    }
+    
+    .shimmer-floor-3 {
+        top: 22%;
+        height: 80px;
+    }
+}
+
+/* Glass window grid overlay (optional - for more detail) */
+.glass-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(0deg, transparent 48%, rgba(255, 255, 255, 0.03) 49%, rgba(255, 255, 255, 0.03) 51%, transparent 52%),
+        linear-gradient(90deg, transparent 48%, rgba(255, 255, 255, 0.03) 49%, rgba(255, 255, 255, 0.03) 51%, transparent 52%);
+    background-size: 120px 120px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Sunlight reflection effect */
+.sunlight-reflection {
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.1) 30%,
+        transparent 70%
+    );
+    border-radius: 50%;
+    filter: blur(20px);
+    opacity: 0;
+    animation: sunReflection 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes sunReflection {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
+
+/* Floating info cards animation enhancement */
+.floating-card {
+    animation: floatCard 3s ease-in-out infinite;
+}
+
+.floating-card:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.floating-card:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
